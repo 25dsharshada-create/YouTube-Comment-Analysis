@@ -26,6 +26,7 @@ def home():
     <html>
     <head>
         <title>YouTube Comment Analysis</title>
+
         <style>
             body {
                 font-family: Arial;
@@ -73,11 +74,8 @@ def home():
 
         async function analyze() {
 
-            const url =
-                document.getElementById("url").value;
-
-            const result =
-                document.getElementById("result");
+            const url = document.getElementById("url").value;
+            const result = document.getElementById("result");
 
             if (!url) {
                 result.innerHTML =
@@ -90,14 +88,12 @@ def home():
 
             try {
 
-                const response =
-                    await fetch(
-                        "/analyze?url=" +
-                        encodeURIComponent(url)
-                    );
+                const response = await fetch(
+                    "/analyze?url=" +
+                    encodeURIComponent(url)
+                );
 
-                const data =
-                    await response.json();
+                const data = await response.json();
 
                 if (!response.ok) {
 
@@ -146,7 +142,6 @@ def home():
 
                 result.innerHTML =
                     "<p>Something went wrong.</p>";
-
             }
         }
 
@@ -158,9 +153,7 @@ def home():
 
 
 @app.get("/analyze")
-def analyze_youtube_comments(
-    url: str = Query(...)
-):
+def analyze_youtube_comments(url: str = Query(...)):
 
     try:
 
@@ -192,8 +185,7 @@ def analyze_youtube_comments(
 
         for comment in comments:
 
-            sentiment =
-                classify_sentiment(comment)
+            sentiment = classify_sentiment(comment)
 
             if sentiment == "Positive":
                 positive += 1
