@@ -4,4 +4,4 @@ app = FastAPI()
 
 @app.get("/")
 def home():
-    return {"message": "YouTube Comment Analysis API is running!"}
+    return {"message": "YouTube Comment Analysis API is running!"} 
